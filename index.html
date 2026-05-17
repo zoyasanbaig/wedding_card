@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Awais Weds Beenish - Wedding Invitation</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="mobile-app-container">
+        
+        <div class="rose-petals-container" id="petalsContainer"></div>
+
+        <div class="page active" id="page1">
+            <div class="page-content transparent-bg">
+                <div class="top-header">
+                    <div class="bismillah">﷽</div>
+                    <div class="translation">In the name of Allah, the Most Gracious, the Most Merciful</div>
+                </div>
+
+                <div class="artwork-wrapper">
+                    <img src="WhatsApp Image 2026-05-17 at 8.41.21 PM.jpeg" alt="Awais Weds Beenish Artwork" class="main-artwork">
+                </div>
+                
+                <div class="couple-names">
+                    <h1 class="name">Awais Baig</h1>
+                    <div class="weds">Weds</div>
+                    <h1 class="name">Beenish</h1>
+                </div>
+
+                <div class="app-footer-nav">
+                    <button class="app-btn-primary animate-pulse" onclick="nextPage(1)">Open Invitation</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" id="page2">
+            <div class="page-content">
+                <h2 class="section-title">The Invitation</h2>
+                
+                <div class="scrollable-body">
+                    <p class="invitation-text">
+                        With immense pleasure and in the spirit of togetherness, 
+                        the families request the honor of your presence 
+                        to celebrate the Union of Love and Blessings as we celebrate 
+                        the Wedding Ceremony of our beloved.
+                    </p>
+
+                    <div class="venue-card">
+                        <span class="venue-tag">VENUE</span>
+                        <h3>Valley in Hotel Huda</h3>
+                        <p class="address-text">Barri Chowk, Bagh, Azad Kashmir</p>
+                    </div>
+                </div>
+
+                <div class="app-footer-nav dual-btn">
+                    <button class="app-btn-secondary" onclick="prevPage(2)">Back</button>
+                    <button class="app-btn-primary" onclick="nextPage(2)">Next</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" id="page3">
+            <div class="page-content">
+                <h2 class="section-title">With Compliments</h2>
+                <span class="sub-heading">Groom's Family Members</span>
+                
+                <div class="scrollable-body family-grid">
+                    <div class="member-card host"><p class="m-name">Mr. Sardar Muhammad Rafique Baig</p><span class="m-rel">Father</span></div>
+                    <div class="member-card"><p class="m-name">Mr. Sardar Nasir Baig</p><span class="m-rel">Brother (with family)</span></div>
+                    <div class="member-card"><p class="m-name">Mr. Sardar Yasir Baig</p><span class="m-rel">Brother (with family)</span></div>
+                    <div class="member-card"><p class="m-name">Mr. Sardar Tariq Baig</p><span class="m-rel">Brother (with family)</span></div>
+                    <div class="member-card"><p class="m-name">Mr. Sardar Saqib Baig</p><span class="m-rel">Brother (with family)</span></div>
+                    <div class="member-card"><p class="m-name">Mr. Sardar Hammad Baig</p><span class="m-rel">Brother (with family)</span></div>
+                    <div class="member-card"><p class="m-name">Mr. Sardar Naeem Baig</p><span class="m-rel">Jeeju (with family)</span></div>
+                </div>
+
+                <div class="app-footer-nav dual-btn">
+                    <button class="app-btn-secondary" onclick="prevPage(3)">Back</button>
+                    <button class="app-btn-primary" onclick="nextPage(3)">Next</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" id="page4">
+            <div class="page-content">
+                <h2 class="section-title">Save The Date</h2>
+                <div class="date-badge">Monday, 08 June 2026</div>
+
+                <div class="scrollable-body">
+                    <div class="app-timer">
+                        <div class="t-unit"><span id="days">00</span><p>Days</p></div>
+                        <div class="t-unit"><span id="hours">00</span><p>Hours</p></div>
+                        <div class="t-unit"><span id="minutes">00</span><p>Mins</p></div>
+                        <div class="t-unit"><span id="seconds">00</span><p>Secs</p></div>
+                    </div>
+
+                    <div class="app-qr-box">
+                        <p class="qr-info-text">Scan Code for Digital Route Map</p>
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=https://maps.google.com" alt="Location Map" class="app-qr-img">
+                    </div>
+                </div>
+
+                <p class="app-outro">Looking forward to welcoming you with warm hearts.</p>
+
+                <div class="app-footer-nav">
+                    <button class="app-btn-secondary full-w" onclick="prevPage(4)">Back to Start</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Page Navigation Control Engine
+        function nextPage(num) {
+            document.getElementById(`page${num}`).classList.remove('active');
+            document.getElementById(`page${num}`).classList.add('slide-out');
+            document.getElementById(`page${num+1}`).classList.add('active');
+            setTimeout(() => {
+                document.getElementById(`page${num}`).classList.remove('slide-out');
+            }, 600);
+        }
+
+        // Backward Flow Matrix logic 
+        function prevPage(num) {
+            document.getElementById(`page${num}`).classList.remove('active');
+            document.getElementById(`page${num-1}`).classList.remove('slide-out');
+            document.getElementById(`page${num-1}`).classList.add('active');
+        }
+
+        // Target Date Dynamic Countdown Execution Unit
+        const targetWeddingDate = new Date("June 8, 2026 00:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const difference = targetWeddingDate - now;
+
+            const d = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const h = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = d < 10 ? "0" + d : d;
+            document.getElementById("hours").innerText = h < 10 ? "0" + h : h;
+            document.getElementById("minutes").innerText = m < 10 ? "0" + m : m;
+            document.getElementById("seconds").innerText = s < 10 ? "0" + s : s;
+        }, 1000);
+
+        // Continuous Fluid Rose Petal Particle Factory logic
+        const container = document.getElementById('petalsContainer');
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('rose-petal');
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.width = Math.random() * 10 + 6 + 'px';
+            petal.style.height = Math.random() * 8 + 6 + 'px';
+            petal.style.animationDuration = Math.random() * 2 + 3 + 's';
+            petal.style.opacity = Math.random() * 0.5 + 0.4;
+            container.appendChild(petal);
+            setTimeout(() => { petal.remove(); }, 5000);
+        }
+        setInterval(createPetal, 280);
+    </script>
+</body>
+</html>

@@ -1,0 +1,388 @@
+/* Mobile Viewport Safe Architecture Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: #0d0404;
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    height: 100vh;
+    overflow: hidden;
+    width: 100vw;
+}
+
+/* Fluid Native Mobile App Interface Wrapper */
+.mobile-app-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    /* Native Dynamic Viewport Protection for modern smartphones */
+    height: 100dvh; 
+    background: #fffdf9;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    overflow: hidden;
+}
+
+@media(min-width: 450px) {
+    .mobile-app-container {
+        border-radius: 24px;
+        height: 90vh;
+        max-height: 720px;
+        max-width: 410px;
+        border: 4px solid #3d0000;
+    }
+}
+
+/* Flower Layer */
+.rose-petals-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.rose-petal {
+    position: absolute;
+    background: linear-gradient(135deg, #d31c1c, #800000);
+    border-radius: 50% 0 50% 50%;
+    top: -20px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0deg) translateX(0); }
+    50% { transform: translateY(45vh) rotate(180deg) translateX(15px); }
+    100% { transform: translateY(100vh) rotate(360deg) translateX(-5px); }
+}
+
+/* Page Slide State Pipeline */
+.page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+}
+
+.page.active {
+    opacity: 1;
+    transform: translateX(0);
+    z-index: 5;
+}
+
+.page.slide-out {
+    opacity: 0;
+    transform: translateX(-100%);
+}
+
+/* Safe View Padding Box Layout */
+.page-content {
+    width: 100%;
+    height: 100%;
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: radial-gradient(circle at center, #ffffff 0%, #fffbf2 100%);
+}
+
+.transparent-bg {
+    background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 249, 235, 0.95));
+}
+
+.top-header {
+    text-align: center;
+}
+
+.bismillah {
+    font-size: 1.6rem;
+    color: #800000;
+    margin-bottom: 2px;
+}
+
+.translation {
+    font-size: 0.6rem;
+    color: #666;
+    font-style: italic;
+    line-height: 1.2;
+}
+
+/* Flexible Image Box Zone */
+.artwork-wrapper {
+    width: 100%;
+    height: 28%; /* Use percent height instead of hardcoded pixels */
+    min-height: 140px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 4px 0;
+}
+
+.main-artwork {
+    max-height: 100%;
+    max-width: 80%;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 2px double #b8860b;
+}
+
+.couple-names {
+    text-align: center;
+}
+
+.name {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.3rem;
+    color: #800000;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.weds {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.8rem;
+    color: #b8860b;
+    margin: 2px 0;
+    letter-spacing: 1px;
+}
+
+/* Flexible content system wrapper */
+.scrollable-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    padding: 4px 0;
+}
+
+.section-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1rem;
+    color: #800000;
+    text-align: center;
+    border-bottom: 1px dashed #b8860b;
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+}
+
+.invitation-text {
+    font-size: 0.75rem;
+    color: #444;
+    line-height: 1.4;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+/* Venue Frame */
+.venue-card {
+    background: #fffcf5;
+    border: 1px solid rgba(184, 134, 11, 0.3);
+    border-radius: 8px;
+    padding: 10px 8px;
+    text-align: center;
+}
+
+.venue-tag {
+    font-size: 0.6rem;
+    letter-spacing: 1px;
+    color: #b8860b;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.venue-card h3 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.85rem;
+    color: #800000;
+    margin-bottom: 2px;
+}
+
+.address-text {
+    font-size: 0.7rem;
+    color: #555;
+    line-height: 1.2;
+}
+
+/* Page 3 Compliments Fluid Grid Structure */
+.sub-heading {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: #b8860b;
+    text-align: center;
+    letter-spacing: 1px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.family-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+}
+
+.family-grid .member-card:first-child {
+    grid-column: span 2;
+}
+
+.member-card {
+    background: rgba(255,255,255,0.9);
+    border-left: 2px solid #b8860b;
+    padding: 6px 8px;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.member-card.host {
+    border-left-color: #800000;
+    background: rgba(128, 0, 0, 0.03);
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.m-name {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #222;
+    line-height: 1.1;
+}
+
+.m-rel {
+    font-size: 0.6rem;
+    color: #800000;
+    font-style: italic;
+}
+
+/* Page 4 Countdown & Components Layout */
+.date-badge {
+    background: #800000;
+    color: white;
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    border-radius: 20px;
+    margin: 0 auto 8px auto;
+    width: max-content;
+    font-weight: 600;
+}
+
+.app-timer {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.t-unit {
+    background: #ffffff;
+    border: 1px solid rgba(184, 134, 11, 0.25);
+    text-align: center;
+    padding: 4px;
+    border-radius: 6px;
+    width: 23%;
+}
+
+.t-unit span {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #800000;
+    display: block;
+}
+
+.t-unit p {
+    font-size: 0.55rem;
+    text-transform: uppercase;
+    color: #666;
+}
+
+.app-qr-box {
+    text-align: center;
+}
+
+.qr-info-text {
+    font-size: 0.65rem;
+    color: #555;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.app-qr-img {
+    height: 70px;
+    width: 70px;
+    object-fit: contain;
+    padding: 2px;
+    background: #fff;
+    border: 1px solid #e2d9c5;
+    border-radius: 4px;
+}
+
+.app-outro {
+    font-size: 0.7rem;
+    color: #555;
+    font-style: italic;
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+/* Premium Navigation Controller Structure */
+.app-footer-nav {
+    width: 100%;
+    padding-top: 4px;
+    z-index: 20;
+}
+
+.app-footer-nav.dual-btn {
+    display: flex;
+    gap: 6px;
+}
+
+.app-btn-primary, .app-btn-secondary {
+    padding: 9px;
+    font-size: 0.8rem;
+    border-radius: 20px;
+    width: 100%;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.app-btn-primary {
+    background: #800000;
+    color: white;
+    border: 1px solid #b8860b;
+}
+
+.app-btn-secondary {
+    background: white;
+    color: #800000;
+    border: 1px solid #800000;
+}
+
+.app-btn-primary:active { background: #5a0101; transform: scale(0.98); }
+.app-btn-secondary:active { background: #fff5f5; transform: scale(0.98); }
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+.animate-pulse {
+    animation: pulse 2.5s infinite;
+}
